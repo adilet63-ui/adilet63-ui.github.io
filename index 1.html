@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Салон — онлайн жазылуу</title>
+<style>
+:root{--bg:#0a0707;--card:#170c0e;--line:#4a2a2a;--wine:#5a1a24;--gold:#c08a4e;--gold2:#e8c99a;--txt:#f0d9b5;--mut:#9a8068;--err:#e07a7a;--ok:#9fd9a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding-bottom:90px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;color:var(--gold2);margin:0}
+h2{font-size:20px;margin-bottom:14px}
+section{padding:28px 18px 0}
+.hero{position:relative;padding:64px 22px 48px;text-align:center;background:radial-gradient(ellipse at top,#3a1018 0%,#0a0707 70%);border-bottom:1px solid var(--line)}
+.hero h1{font-size:42px;letter-spacing:2px;text-shadow:0 0 24px rgba(232,201,154,.25)}
+.hero .city{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase;margin-top:6px}
+.hero .line{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
+.hero p{font-style:italic;color:#d9b98f;margin:0 auto 26px;max-width:280px}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:12px 30px;border-radius:6px;letter-spacing:1px;text-decoration:none;text-align:center}
+.btn:hover{background:rgba(192,138,78,.12)}
+.btn.fill{background:linear-gradient(135deg,#c08a4e,#8f5f2e);color:#1a0d05;border-color:transparent;font-weight:600}
+.btn.small{padding:7px 14px;font-size:13px}
+.btn.danger{border-color:#7a3a3a;color:var(--err)}
+.btn.block{display:block;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(145deg,#2a1014,#140808);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .n{font-size:14px;margin-bottom:6px}
+.card .p{color:var(--gold);font-size:20px;font-weight:600}
+.card .m{color:var(--mut);font-size:12px;margin-top:2px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gallery div{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,#3a1518,#120808) center/cover}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.hours b{color:var(--gold2)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#1c1010;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px 12px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.slot{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:9px 0;font-size:14px}
+.slot.on{background:var(--gold);color:#1a0d05;font-weight:600}
+.slot:disabled{border-color:#3a2a2a;color:#5a4a4a;text-decoration:line-through;cursor:not-allowed}
+.msg{font-size:14px;margin-top:12px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.contacts a{display:block;color:var(--txt);text-decoration:none;padding:7px 0}
+.contacts a span{color:var(--gold);margin-right:8px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:34px 18px 0}
+footer a{color:var(--gold);cursor:pointer;text-decoration:underline}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;padding:16px 16px 100px}
+.sheet .in{max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:10px}
+.tabs button.on{border-color:var(--gold);color:var(--gold2);background:rgba(192,138,78,.1)}
+.row{display:grid;grid-template-columns:1fr 80px 64px 34px;gap:6px;margin-bottom:6px}
+.row input{padding:8px}
+.row button{background:transparent;border:1px solid #7a3a3a;color:var(--err);border-radius:8px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.bk .d{color:var(--gold2);font-weight:600}
+.bk small{color:var(--mut)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:8px;background:center/cover;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:none;background:#000a;color:#fff;font-size:14px;line-height:1}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{margin:0;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--txt);font-size:14px}
+.days input{width:auto}
+.center{text-align:center;padding:90px 22px}
+.lang{position:absolute;top:14px;right:14px;display:flex;gap:4px}
+.lang button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:4px 9px;font-size:12px}
+.lang button.on{border-color:var(--gold);color:var(--gold2);background:rgba(192,138,78,.12)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="center">Жүктөлүүдө…</div></div>
+<div id="overlay"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,where,onSnapshot,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBq0SsE0c7GYvufuIp-XzvdORobXB2uWOY",
+  authDomain: "salon-816bd.firebaseapp.com",
+  projectId: "salon-816bd",
+  storageBucket: "salon-816bd.firebasestorage.app",
+  messagingSenderId: "907030265292",
+  appId: "1:907030265292:web:9fa2a906dd18d29bddb169"
+};
+const fapp=initializeApp(firebaseConfig);
+const auth=getAuth(fapp);
+const db=getFirestore(fapp);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const slug=(new URLSearchParams(location.search).get('s')||'').trim().toLowerCase();
+const DAYS=['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби'];
+const I18N={
+ky:{book:'Жазылуу',services:'Кызматтар жана баалар',hours:'Иш убактысы',works:'Биздин иштер',contacts:'Байланыш',service:'Кызмат',date:'Күн',time:'Убакыт',name:'Атыңыз',phone:'Телефон',som:'сом',min:'мүн',dayoff:'дем алыш',pickfirst:'Алгач күндү тандаңыз',closed:'Бул күнү дем алыш',pickdate:'Күндү тандаңыз',picktime:'Убакытты тандаңыз',needname:'Атыңызды жазыңыз',needphone:'Телефон номериңизди толук жазыңыз',booked:'Жазылдыңыз: ',thanks:'Ырахмат!',wabtn:'WhatsApp аркылуу салонго билдирүү',taken:t('taken'),nocontact:'Байланыш маалыматы жакында кошулат',ownerlogin:'Ээси үчүн кирүү',logout:'чыгуу',days:['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби']},
+ru:{book:'Записаться',services:'Услуги и цены',hours:'Часы работы',works:'Наши работы',contacts:'Контакты',service:'Услуга',date:'Дата',time:'Время',name:'Ваше имя',phone:'Телефон',som:'сом',min:'мин',dayoff:'выходной',pickfirst:'Сначала выберите дату',closed:'В этот день выходной',pickdate:'Выберите дату',picktime:'Выберите время',needname:'Введите ваше имя',needphone:'Введите номер телефона полностью',booked:'Вы записаны: ',thanks:'Спасибо!',wabtn:'Сообщить салону в WhatsApp',taken:'Это время только что заняли. Выберите другое.',nocontact:'Контакты скоро появятся',ownerlogin:'Вход для владельца',logout:'выйти',days:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота']},
+en:{book:'Book now',services:'Services & prices',hours:'Opening hours',works:'Our work',contacts:'Contact',service:'Service',date:'Date',time:'Time',name:'Your name',phone:'Phone',som:'som',min:'min',dayoff:'closed',pickfirst:'Pick a date first',closed:'Closed on this day',pickdate:'Pick a date',picktime:'Pick a time',needname:'Enter your name',needphone:'Enter your full phone number',booked:'You are booked: ',thanks:'Thank you!',wabtn:'Notify the salon on WhatsApp',taken:'That time was just taken. Pick another one.',nocontact:'Contact details coming soon',ownerlogin:'Owner login',logout:'log out',days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']}
+};
+let lang=(()=>{try{const v=localStorage.getItem('lang');if(I18N[v])return v;}catch(_){}const n=(navigator.language||'').toLowerCase();return n.startsWith('ru')?'ru':n.startsWith('en')?'en':'ky';})();
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.ky[k]||k;
+const dn=d=>I18N[lang].days[d];
+function langBtns(){return ['ky','ru','en'].map(l=>`<button data-l="${l}" class="${l===lang?'on':''}">${l.toUpperCase()}</button>`).join('');}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l);}catch(_){}document.documentElement.lang=l;selDate='';selTime='';busy=[];renderSalon();}
+
+let me=null, salon=null, draft=null, busy=[], selDate='', selTime='', unsubBusy=null, unsubBk=null, bookings=[];
+const ADMIN_EMAIL='adiletkoldosev63@gmail.com';
+const isAdmin=()=>!!(me&&(me.email||'').toLowerCase()===ADMIN_EMAIL);
+const isOwner=()=>!!(me&&salon&&(isAdmin()||(salon.ownerEmails||[]).includes((me.email||'').toLowerCase())));
+
+const defaultSalon=(email)=>({
+  name:'Салон',city:'Бишкек',tagline:'Сиздин сулуулугуңуз — биздин өнөр',
+  phone:'',whatsapp:'',instagram:'',
+  hours:{from:'10:00',to:'20:00',step:60,off:[0]},
+  services:[{name:'Стрижка',price:500,mins:45},{name:'Маникюр',price:700,mins:60},{name:'Окрашивание',price:2500,mins:120},{name:'Укладка',price:600,mins:40}],
+  photos:[],ownerEmails:[email]
+});
+
+onAuthStateChanged(auth,async u=>{me=u;await load();});
+
+async function load(){
+  if(!slug){renderHome();return;}
+  const snap=await getDoc(doc(db,'salons',slug));
+  if(!snap.exists()){
+    $('#app').innerHTML=`<div class="center"><h2>Салон табылган жок</h2><p style="color:var(--mut)">Шилтеме туура эмес болушу мүмкүн.</p><a class="btn" href="./">Башкы бетке</a></div>`;
+    return;
+  }
+  salon=snap.data();
+  document.title=salon.name+' — жазылуу';
+  renderSalon();
+}
+
+/* ---------- HOME (no ?s=) ---------- */
+function renderHome(){
+  const a=$('#app');
+  if(!me){
+    a.innerHTML=`<div class="center"><h1>Салон</h1><div class="line" style="width:60px;height:1px;background:var(--gold);margin:18px auto"></div>
+    <p style="color:var(--mut)">Салон ээси үчүн кирүү</p>
+    <button class="btn fill" id="login">Google менен кирүү</button><div class="msg err" id="m"></div></div>`;
+    $('#login').onclick=login;return;
+  }
+  a.innerHTML=`<section><div class="top"><h2 style="margin:0">Менин салондорум</h2><button class="btn small" id="out">Чыгуу</button></div>
+  <p style="color:var(--mut);font-size:13px;margin-top:0">${esc(me.email)}</p>
+  <div id="mine"></div>
+  <div class="box" style="margin-top:20px"><h3 style="font-size:16px;margin-bottom:4px">Жаңы салон түзүү</h3>
+  <label>Салондун шилтемеси (латын тамга, мисалы: aiym)</label><input id="ns" placeholder="aiym" autocapitalize="none">
+  <label>Ээсинин Google почтасы (бош калса, өзүңүздүкү)</label><input id="ne" type="email" placeholder="owner@gmail.com">
+  <button class="btn fill block" style="margin-top:14px" id="mk">Түзүү</button><div class="msg" id="m"></div></div></section>`;
+  $('#out').onclick=()=>signOut(auth);
+  const q=isAdmin()?collection(db,'salons'):query(collection(db,'salons'),where('ownerEmails','array-contains',me.email.toLowerCase()));
+  onSnapshot(q,s=>{
+    $('#mine').innerHTML=s.empty?'<p style="color:var(--mut)">Азырынча салон жок.</p>':s.docs.map(d=>`<a class="bk" style="text-decoration:none;color:inherit" href="?s=${esc(d.id)}"><div><div class="d">${esc(d.data().name)}</div><small>${esc(d.id)}</small></div><span style="color:var(--gold)">Ачуу →</span></a>`).join('');
+  },e=>{$('#mine').innerHTML='<div class="msg err">Окуу мүмкүн болбоду: '+esc(e.code)+'</div>';});
+  $('#mk').onclick=async()=>{
+    const id=$('#ns').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+    const m=$('#m');m.className='msg';
+    if(!id){m.className='msg err';m.textContent='Шилтемени латын тамга менен жазыңыз';return;}
+    const owner=($('#ne').value.trim()||me.email).toLowerCase();
+    const s=defaultSalon(me.email.toLowerCase());
+    s.ownerEmails=[owner];
+    try{
+      if((await getDoc(doc(db,'salons',id))).exists()){m.className='msg err';m.textContent='Бул шилтеме ээленген';return;}
+      await setDoc(doc(db,'salons',id),s);
+      location.href='?s='+id;
+    }catch(e){m.className='msg err';m.textContent='Түзүүгө уруксат жок (админ гана түзө алат): '+e.code;}
+  };
+}
+
+async function login(){
+  try{await signInWithPopup(auth,new GoogleAuthProvider());}
+  catch(e){const m=$('#m');if(m){m.className='msg err';m.textContent='Кирүү болгон жок: '+e.code;}}
+}
+
+/* ---------- PUBLIC SALON PAGE ---------- */
+function hoursText(h){
+  const off=(h.off||[]).sort();
+  const work=[1,2,3,4,5,6,0].filter(d=>!off.includes(d));
+  const offTxt=off.length?off.map(d=>dn(d)).join(', ')+': '+t('dayoff'):'';
+  const workTxt=work.length?work.map(d=>dn(d).slice(0,3)).join(', ')+': <b>'+h.from+'–'+h.to+'</b>':'';
+  return workTxt+(offTxt?'<br><span style="color:var(--mut)">'+offTxt+'</span>':'');
+}
+function renderSalon(){
+  const s=salon,wa=(s.whatsapp||'').replace(/\D/g,'');
+  $('#app').innerHTML=`
+  <div class="hero"><div class="lang">${langBtns()}</div><h1>${esc(s.name)}</h1><div class="city">${esc(s.city)}</div><div class="line"></div>
+  <p>${esc(s.tagline)}</p><a class="btn" href="#book">${t('book')}</a></div>
+
+  <section><h2>${t('services')}</h2><div class="grid2">
+  ${(s.services||[]).map(x=>`<div class="card"><div class="n">${esc(x.name)}</div><div class="p">${esc(x.price)} ${t('som')}</div>${x.mins?`<div class="m">${esc(x.mins)} ${t('min')}</div>`:''}</div>`).join('')}
+  </div></section>
+
+  <section><h2>${t('hours')}</h2><div class="hours">${hoursText(s.hours)}</div></section>
+
+  ${(s.photos||[]).length?`<section><h2>${t('works')}</h2><div class="gallery">${s.photos.map(p=>`<div style="background-image:url('${p}')"></div>`).join('')}</div></section>`:''}
+
+  <section id="book"><h2>${t('book')}</h2><div class="box">
+  <label>${t('service')}</label><select id="svc">${(s.services||[]).map((x,i)=>`<option value="${i}">${esc(x.name)} — ${esc(x.price)} ${t('som')}</option>`).join('')}</select>
+  <label>${t('date')}</label><input type="date" id="date">
+  <label>${t('time')}</label><div class="slots" id="slots"><span style="color:var(--mut);grid-column:1/-1;font-size:14px">${t('pickfirst')}</span></div>
+  <label>${t('name')}</label><input id="bn" autocomplete="name">
+  <label>${t('phone')}</label><input id="bp" type="tel" placeholder="+996 ..." autocomplete="tel">
+  <button class="btn fill block" style="margin-top:16px" id="go">${t('book')}</button>
+  <div class="msg" id="bm" aria-live="polite"></div></div></section>
+
+  <section><h2>${t('contacts')}</h2><div class="contacts box">
+  ${s.phone?`<a href="tel:${esc(s.phone)}"><span>✆</span>${esc(s.phone)}</a>`:''}
+  ${wa?`<a href="https://wa.me/${wa}"><span>●</span>WhatsApp</a>`:''}
+  ${s.instagram?`<a href="https://instagram.com/${esc(s.instagram.replace('@',''))}"><span>◎</span>@${esc(s.instagram.replace('@',''))}</a>`:''}
+  ${!s.phone&&!wa&&!s.instagram?'<span style="color:var(--mut)">'+t('nocontact')+'</span>':''}
+  </div></section>
+
+  <footer>${me?`${esc(me.email)} · <a id="lo">${t('logout')}</a>`:`<a id="li">${t('ownerlogin')}</a>`}</footer>
+  ${isOwner()?`<button class="btn fill fab" id="adm">⚙ Башкаруу</button>`:''}`;
+
+  const d=$('#date');const t=new Date();const iso=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());d.min=iso;
+  d.onchange=()=>{selDate=d.value;selTime='';watchBusy();};
+  $('#go').onclick=book;
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  if($('#li'))$('#li').onclick=login;
+  if($('#lo'))$('#lo').onclick=()=>signOut(auth);
+  if($('#adm'))$('#adm').onclick=openAdmin;
+}
+
+function genSlots(h){
+  const [fh,fm]=h.from.split(':').map(Number),[th,tm]=h.to.split(':').map(Number);
+  const a=fh*60+fm,b=th*60+tm,st=Number(h.step)||60,out=[];
+  for(let t=a;t+st<=b;t+=st)out.push(pad(Math.floor(t/60))+':'+pad(t%60));
+  return out;
+}
+function watchBusy(){
+  if(unsubBusy)unsubBusy();
+  if(!selDate){drawSlots();return;}
+  const day=new Date(selDate+'T00:00:00').getDay();
+  if((salon.hours.off||[]).includes(day)){busy=null;drawSlots();return;}
+  unsubBusy=onSnapshot(query(collection(db,'salons',slug,'slots'),where('date','==',selDate)),s=>{busy=s.docs.map(x=>x.data().time);drawSlots();},()=>{busy=[];drawSlots();});
+}
+function drawSlots(){
+  const el=$('#slots');if(!el)return;
+  if(!selDate){return;}
+  if(busy===null){el.innerHTML='<span style="color:var(--mut);grid-column:1/-1;font-size:14px">'+t('closed')+'</span>';return;}
+  const now=new Date(),isToday=selDate===now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  const nowM=now.getHours()*60+now.getMinutes();
+  el.innerHTML=genSlots(salon.hours).map(t=>{
+    const [h,m]=t.split(':').map(Number);
+    const dis=busy.includes(t)||(isToday&&h*60+m<=nowM);
+    return `<button class="slot${t===selTime?' on':''}" data-t="${t}" ${dis?'disabled':''}>${t}</button>`;
+  }).join('');
+  el.querySelectorAll('.slot:not(:disabled)').forEach(b=>b.onclick=()=>{selTime=b.dataset.t;drawSlots();});
+}
+async function book(){
+  const m=$('#bm');m.className='msg err';
+  const name=$('#bn').value.trim(),phone=$('#bp').value.trim();
+  if(!selDate){m.textContent=t('pickdate');return;}
+  if(!selTime){m.textContent=t('picktime');return;}
+  if(!name){m.textContent=t('needname');return;}
+  if(phone.replace(/\D/g,'').length<9){m.textContent=t('needphone');return;}
+  const sv=salon.services[$('#svc').value]||{};
+  const sid=selDate+'_'+selTime;
+  const btn=$('#go');btn.disabled=true;
+  try{
+    const b=writeBatch(db);
+    b.set(doc(db,'salons',slug,'slots',sid),{date:selDate,time:selTime});
+    b.set(doc(collection(db,'salons',slug,'bookings')),{date:selDate,time:selTime,name,phone,service:sv.name||'',price:sv.price||0,slotId:sid,created:Date.now()});
+    await b.commit();
+    notifyOwner(name,phone,sv,selDate,selTime);
+    m.className='msg ok';m.textContent=t('booked')+selDate+', '+selTime+'. '+t('thanks');
+    const wa=(salon.whatsapp||'').replace(/\D/g,'');
+    if(wa){
+      const txt=encodeURIComponent(`Саламатсызбы! Мен ${name}. ${selDate} күнү саат ${selTime} га ${sv.name||'кызматка'} жазылдым. Тел: ${phone}`);
+      m.innerHTML+=`<br><br><a class="btn small" href="https://wa.me/${wa}?text=${txt}">${t('wabtn')}</a>`;
+    }
+    selTime='';
+  }catch(e){
+    m.textContent=e.code==='permission-denied'?t('taken'):'Ката: '+e.code;
+  }
+  btn.disabled=false;
+}
+
+function notifyOwner(name,phone,sv,date,time){
+  (salon.ownerEmails||[]).forEach(to=>{
+    if(!to)return;
+    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Жаңы жазылуу: '+date+' '+time+' — '+salon.name,_template:'table',_captcha:'false',
+        Салон:salon.name,Күнү:date,Убактысы:time,Кызмат:sv.name||'',Аты:name,Телефон:phone})
+    }).catch(()=>{});
+  });
+}
+
+/* ---------- OWNER PANEL ---------- */
+function openAdmin(){
+  draft=JSON.parse(JSON.stringify(salon));
+  draft.hours=draft.hours||{from:'10:00',to:'20:00',step:60,off:[0]};
+  const o=$('#overlay');
+  o.innerHTML=`<div class="sheet"><div class="in">
+  <div class="top"><h2 style="margin:0">Башкаруу</h2><button class="btn small" id="cl">Жабуу</button></div>
+  <div class="tabs"><button id="t1" class="on">Жазылуулар</button><button id="t2">Өзгөртүү</button></div>
+  <div id="p1"></div><div id="p2" class="hide"></div></div></div>`;
+  $('#cl').onclick=closeAdmin;
+  $('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+  drawEdit();
+  unsubBk=onSnapshot(collection(db,'salons',slug,'bookings'),s=>{
+    bookings=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    drawBookings();
+  });
+}
+function closeAdmin(){if(unsubBk)unsubBk();$('#overlay').innerHTML='';}
+function tab(n){
+  $('#p1').classList.toggle('hide',n!==1);$('#p2').classList.toggle('hide',n!==2);
+  $('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);
+}
+function drawBookings(){
+  const el=$('#p1');if(!el)return;
+  const t=new Date(),today=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+  const up=bookings.filter(b=>b.date>=today),past=bookings.filter(b=>b.date<today);
+  const row=b=>`<div class="bk"><div><div class="d">${esc(b.date)} · ${esc(b.time)}</div><div>${esc(b.name)} — ${esc(b.service)}</div><small>${esc(b.phone)}</small></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><a class="btn small" href="tel:${esc(b.phone)}">Чалуу</a><button class="btn small danger" data-del="${b.id}">Жок кылуу</button></div></div>`;
+  el.innerHTML=(up.length?up.map(row).join(''):'<p style="color:var(--mut)">Алдыдагы жазылуулар жок.</p>')+(past.length?`<h3 style="margin:22px 0 10px;font-size:15px;color:var(--mut)">Өткөн (${past.length})</h3>`+past.slice(-10).reverse().map(row).join(''):'');
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('Бул жазылууну жок кыласызбы? Убакыт кайра бош болот.'))return;
+    const bk=bookings.find(x=>x.id===b.dataset.del);
+    try{const w=writeBatch(db);w.delete(doc(db,'salons',slug,'bookings',bk.id));if(bk.slotId)w.delete(doc(db,'salons',slug,'slots',bk.slotId));await w.commit();}
+    catch(e){alert('Ката: '+e.code);}
+  });
+}
+function drawEdit(){
+  const d=draft,h=d.hours;
+  $('#p2').innerHTML=`
+  <label>Салондун аты</label><input id="e_name" value="${esc(d.name)}">
+  <label>Шаар</label><input id="e_city" value="${esc(d.city)}">
+  <label>Кыска ураан</label><input id="e_tag" value="${esc(d.tagline)}">
+  <label>Телефон</label><input id="e_phone" type="tel" value="${esc(d.phone)}" placeholder="+996 ...">
+  <label>WhatsApp номери (жазылуулар ушул жакка келет)</label><input id="e_wa" type="tel" value="${esc(d.whatsapp)}" placeholder="+996 ...">
+  <label>Instagram</label><input id="e_ig" value="${esc(d.instagram)}" placeholder="salon_bishkek">
+  <h3 style="margin:26px 0 4px;font-size:16px">Иш убактысы</h3>
+  <div class="grid2"><div><label>Башталышы</label><input id="e_from" type="time" value="${esc(h.from)}"></div><div><label>Аякташы</label><input id="e_to" type="time" value="${esc(h.to)}"></div></div>
+  <label>Бир жазылуу узактыгы</label><select id="e_step">${[30,45,60,90,120].map(v=>`<option value="${v}" ${Number(h.step)===v?'selected':''}>${v} мүнөт</option>`).join('')}</select>
+  <label>Дем алыш күндөр</label><div class="days">${[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" class="off" value="${i}" ${(h.off||[]).includes(i)?'checked':''}>${DAYS[i].slice(0,3)}</label>`).join('')}</div>
+  <h3 style="margin:26px 0 8px;font-size:16px">Кызматтар жана баалар</h3>
+  <div id="svcs"></div><button class="btn small" id="addsvc" style="margin-top:6px">+ Кызмат кошуу</button>
+  <h3 style="margin:26px 0 4px;font-size:16px">Иштердин сүрөттөрү</h3>
+  <input type="file" id="e_file" accept="image/*" multiple style="padding:8px">
+  <div class="thumbs" id="thumbs"></div>
+  <h3 style="margin:26px 0 4px;font-size:16px">Ээлеринин почтасы</h3>
+  <input id="e_owners" value="${esc((d.ownerEmails||[]).join(', '))}">
+  <p style="color:var(--mut);font-size:12px;margin:6px 0 0">Ушул почталарга жаңы жазылууда кат келет жана ушул почталар менен кирип башкарууга болот. Бир нече болсо, үтүр менен бөлүңүз.</p>
+  <button class="btn fill block" style="margin-top:26px" id="save">Сактоо</button><div class="msg" id="sm"></div>
+  <p style="color:var(--mut);font-size:13px;margin-top:20px">Сайттын шилтемеси: <br><span style="color:var(--gold2);word-break:break-all">${esc(location.origin+location.pathname+'?s='+slug)}</span></p>`;
+  drawSvcs();drawThumbs();
+  $('#addsvc').onclick=()=>{syncSvcs();d.services.push({name:'',price:0,mins:60});drawSvcs();};
+  $('#e_file').onchange=addPhotos;
+  $('#save').onclick=save;
+}
+function drawSvcs(){
+  $('#svcs').innerHTML=draft.services.map((x,i)=>`<div class="row"><input data-k="name" data-i="${i}" value="${esc(x.name)}" placeholder="Аты"><input data-k="price" data-i="${i}" type="number" inputmode="numeric" value="${esc(x.price)}" placeholder="сом"><input data-k="mins" data-i="${i}" type="number" inputmode="numeric" value="${esc(x.mins)}" placeholder="мүн"><button data-rm="${i}">×</button></div>`).join('');
+  $('#svcs').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{syncSvcs();draft.services.splice(+b.dataset.rm,1);drawSvcs();});
+}
+function syncSvcs(){
+  document.querySelectorAll('#svcs input').forEach(i=>{
+    const k=i.dataset.k,n=+i.dataset.i;if(!draft.services[n])return;
+    draft.services[n][k]=k==='name'?i.value:Number(i.value)||0;
+  });
+}
+function drawThumbs(){
+  $('#thumbs').innerHTML=(draft.photos||[]).map((p,i)=>`<div style="background-image:url('${p}')"><button data-ph="${i}">×</button></div>`).join('');
+  $('#thumbs').querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{draft.photos.splice(+b.dataset.ph,1);drawThumbs();});
+}
+async function addPhotos(e){
+  const sm=$('#sm');
+  for(const f of e.target.files){
+    if((draft.photos||[]).length>=8){sm.className='msg err';sm.textContent='Эң көп 8 сүрөт';break;}
+    try{draft.photos.push(await shrink(f));}catch(_){}
+  }
+  e.target.value='';drawThumbs();
+}
+function shrink(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const max=640,r=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.62));
+    };
+    img.onerror=rej;img.src=u;
+  });
+}
+async function save(){
+  syncSvcs();
+  const sm=$('#sm');sm.className='msg';sm.textContent='Сакталууда…';
+  const d=draft;
+  d.name=$('#e_name').value.trim()||'Салон';d.city=$('#e_city').value.trim();d.tagline=$('#e_tag').value.trim();
+  d.phone=$('#e_phone').value.trim();d.whatsapp=$('#e_wa').value.trim();d.instagram=$('#e_ig').value.trim().replace('@','');
+  d.hours={from:$('#e_from').value||'10:00',to:$('#e_to').value||'20:00',step:Number($('#e_step').value)||60,off:[...document.querySelectorAll('.off:checked')].map(i=>Number(i.value))};
+  d.services=d.services.filter(s=>s.name.trim());
+  let owners=$('#e_owners').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+  d.ownerEmails=owners;
+  try{
+    await setDoc(doc(db,'salons',slug),d);
+    salon=JSON.parse(JSON.stringify(d));
+    sm.className='msg ok';sm.textContent='Сакталды ✓';
+    closeAdmin();renderSalon();
+  }catch(e){sm.className='msg err';sm.textContent=e.code==='invalid-argument'||/size/i.test(e.message)?'Сүрөттөр өтө көп, бир нечесин өчүрүңүз':'Ката: '+e.code;}
+}
+</script>
+</body>
+</html>
