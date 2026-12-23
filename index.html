@@ -97,7 +97,9 @@ const slug=(new URLSearchParams(location.search).get('s')||'').trim().toLowerCas
 const DAYS=['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби'];
 
 let me=null, salon=null, draft=null, busy=[], selDate='', selTime='', unsubBusy=null, unsubBk=null, bookings=[];
-const isOwner=()=>!!(me&&salon&&(salon.ownerEmails||[]).includes((me.email||'').toLowerCase()));
+const ADMIN_EMAIL='adiletkoldosev63@gmail.com';
+const isAdmin=()=>!!(me&&(me.email||'').toLowerCase()===ADMIN_EMAIL);
+const isOwner=()=>!!(me&&salon&&(isAdmin()||(salon.ownerEmails||[]).includes((me.email||'').toLowerCase())));
 
 const defaultSalon=(email)=>({
   name:'Салон',city:'Бишкек',tagline:'Сиздин сулуулугуңуз — биздин өнөр',
@@ -138,7 +140,7 @@ function renderHome(){
   <label>Ээсинин Google почтасы (бош калса, өзүңүздүкү)</label><input id="ne" type="email" placeholder="owner@gmail.com">
   <button class="btn fill block" style="margin-top:14px" id="mk">Түзүү</button><div class="msg" id="m"></div></div></section>`;
   $('#out').onclick=()=>signOut(auth);
-  const q=query(collection(db,'salons'),where('ownerEmails','array-contains',me.email.toLowerCase()));
+  const q=isAdmin()?collection(db,'salons'):query(collection(db,'salons'),where('ownerEmails','array-contains',me.email.toLowerCase()));
   onSnapshot(q,s=>{
     $('#mine').innerHTML=s.empty?'<p style="color:var(--mut)">Азырынча салон жок.</p>':s.docs.map(d=>`<a class="bk" style="text-decoration:none;color:inherit" href="?s=${esc(d.id)}"><div><div class="d">${esc(d.data().name)}</div><small>${esc(d.id)}</small></div><span style="color:var(--gold)">Ачуу →</span></a>`).join('');
   },e=>{$('#mine').innerHTML='<div class="msg err">Окуу мүмкүн болбоду: '+esc(e.code)+'</div>';});
@@ -148,7 +150,7 @@ function renderHome(){
     if(!id){m.className='msg err';m.textContent='Шилтемени латын тамга менен жазыңыз';return;}
     const owner=($('#ne').value.trim()||me.email).toLowerCase();
     const s=defaultSalon(me.email.toLowerCase());
-    s.ownerEmails=[...new Set([me.email.toLowerCase(),owner])];
+    s.ownerEmails=[owner];
     try{
       if((await getDoc(doc(db,'salons',id))).exists()){m.className='msg err';m.textContent='Бул шилтеме ээленген';return;}
       await setDoc(doc(db,'salons',id),s);
@@ -252,6 +254,7 @@ async function book(){
     b.set(doc(db,'salons',slug,'slots',sid),{date:selDate,time:selTime});
     b.set(doc(collection(db,'salons',slug,'bookings')),{date:selDate,time:selTime,name,phone,service:sv.name||'',price:sv.price||0,slotId:sid,created:Date.now()});
     await b.commit();
+    notifyOwner(name,phone,sv,selDate,selTime);
     m.className='msg ok';m.textContent='Жазылдыңыз: '+selDate+', '+selTime+'. Ырахмат!';
     const wa=(salon.whatsapp||'').replace(/\D/g,'');
     if(wa){
@@ -263,6 +266,18 @@ async function book(){
     m.textContent=e.code==='permission-denied'?'Бул убакыт жаңы эле ээленди. Башка убакытты тандаңыз.':'Ката: '+e.code;
   }
   btn.disabled=false;
+}
+
+function notifyOwner(name,phone,sv,date,time){
+  (salon.ownerEmails||[]).forEach(to=>{
+    if(!to)return;
+    fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Жаңы жазылуу: '+date+' '+time+' — '+salon.name,_template:'table',_captcha:'false',
+        Салон:salon.name,Күнү:date,Убактысы:time,Кызмат:sv.name||'',Аты:name,Телефон:phone})
+    }).catch(()=>{});
+  });
 }
 
 /* ---------- OWNER PANEL ---------- */
@@ -321,6 +336,7 @@ function drawEdit(){
   <div class="thumbs" id="thumbs"></div>
   <h3 style="margin:26px 0 4px;font-size:16px">Ээлеринин почтасы</h3>
   <input id="e_owners" value="${esc((d.ownerEmails||[]).join(', '))}">
+  <p style="color:var(--mut);font-size:12px;margin:6px 0 0">Ушул почталарга жаңы жазылууда кат келет жана ушул почталар менен кирип башкарууга болот. Бир нече болсо, үтүр менен бөлүңүз.</p>
   <button class="btn fill block" style="margin-top:26px" id="save">Сактоо</button><div class="msg" id="sm"></div>
   <p style="color:var(--mut);font-size:13px;margin-top:20px">Сайттын шилтемеси: <br><span style="color:var(--gold2);word-break:break-all">${esc(location.origin+location.pathname+'?s='+slug)}</span></p>`;
   drawSvcs();drawThumbs();
@@ -371,7 +387,6 @@ async function save(){
   d.hours={from:$('#e_from').value||'10:00',to:$('#e_to').value||'20:00',step:Number($('#e_step').value)||60,off:[...document.querySelectorAll('.off:checked')].map(i=>Number(i.value))};
   d.services=d.services.filter(s=>s.name.trim());
   let owners=$('#e_owners').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-  if(me&&!owners.includes(me.email.toLowerCase())&&(salon.ownerEmails||[]).includes(me.email.toLowerCase()))owners.push(me.email.toLowerCase());
   d.ownerEmails=owners;
   try{
     await setDoc(doc(db,'salons',slug),d);
